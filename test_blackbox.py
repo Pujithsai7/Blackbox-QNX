@@ -16,9 +16,12 @@ from blackbox.recorder import load, record
 from blackbox.report import render
 
 
+_real_logger = qnx_demo.logger  # kept, because on Linux the forked child still sees the patch
+
+
 def fast_logger(ipc, mode):
     qnx_demo.FAIL_AFTER, qnx_demo.CRASH_AFTER = 3.0, 4.5
-    qnx_demo.logger(ipc, mode)
+    _real_logger(ipc, mode)
 
 
 def snap(t, waits, crashed=()):

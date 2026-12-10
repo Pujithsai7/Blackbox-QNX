@@ -5,6 +5,7 @@ notes who it is waiting for in shared memory, which on QNX the kernel reports by
 """
 
 import multiprocessing as mp
+import os
 import sys
 import time
 
@@ -85,8 +86,14 @@ def _start(role, *args):
 
 
 def _memory_kb(p):
+    if sys.platform.startswith("linux"):
+        try:
+            with open(f"/proc/{p.pid}/statm") as f:
+                return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") // 1024  # resident pages
+        except (OSError, ValueError, IndexError):  # the process just exited
+            return 0
     if sys.platform != "win32":
-        return 0  # shortcut: memory is only measured on Windows, add /proc/<pid>/statm to demo on Linux
+        return 0  # shortcut: memory is not measured on macOS, add it if the demo is shown there
     import ctypes
     from ctypes import wintypes
 
