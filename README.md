@@ -92,9 +92,9 @@ Add `--ai` to `replay` or `demo`. By default it asks a local [Ollama](https://ol
 hosted OpenAI-compatible service instead, set the environment variables `BLACKBOX_LLM_URL` (ending in `/v1`),
 `BLACKBOX_LLM_MODEL` and `BLACKBOX_LLM_KEY`. A hosted service receives the process names and findings.
 
-The AI only writes up facts that plain code has already established. Its text is then checked: a number, process
-or deadlock that is not in the facts, or a probable cause that does not name the process where the chain starts,
-puts a warning on the report. In testing, a small local model really did call a plain hang a "deadlock", which is
+The AI only writes up facts that plain code has already established. Its text is then checked: a number, process,
+wait or deadlock that is not in the facts, memory growth presented as the cause, or a probable cause that does not name
+the process where the chain starts, puts a warning on the report. In testing, a small local model really did call a plain hang a "deadlock", which is
 why the check exists. It cannot judge everything, so the chain of events is the result to rely on.
 
 ## Files

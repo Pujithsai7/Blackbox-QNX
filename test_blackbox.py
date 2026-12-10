@@ -243,6 +243,24 @@ class ExplainTest(unittest.TestCase):
         for expected in ("'13.2'", "'media_player'", "'deadlock'", "does not name logger"):
             self.assertIn(expected, bad)
 
+    def test_flags_a_shortened_chain_and_memory_as_the_cause(self):
+        known = ["logger memory grew from 14 MB to 30 MB.", "At 19.2s, sensor started waiting on logger and got no reply.",
+                 "At 19.2s, brake_controller started waiting on sensor and got no reply.", "At 23.4s, logger crashed (python3.core)."]
+        names = ["logger", "sensor", "brake_controller", "sh"]
+        # What qwen2.5-coder:7b really wrote about our first QNX crash.
+        real = ("At 19.2s, the logger process experienced a memory growth from 14 MB to 30 MB, which likely caused it to crash at "
+                "23.4s. The sensor and brake_controller processes were waiting on the logger at the time of the crash.\n\n"
+                "Probable cause: The logger process crashed due to excessive memory usage.\n\nUnknown: why memory grew.")
+        self.assertEqual(problems(real, known, names, "logger"), [
+            "the recording does not show brake_controller waiting on logger",
+            "it blames memory use, but the recording only shows that memory grew"])
+        good = ("The logger's memory grew from 14 MB to 30 MB. At 19.2s, sensor started waiting on the logger, and brake_controller "
+                "started waiting on sensor. At 23.4s the logger crashed.\nProbable cause: the logger crashed after it stopped "
+                "answering.\nUnknown: whether the memory growth caused the crash.")
+        self.assertEqual(problems(good, known, names, "logger"), [])
+        lock = "At 1.0s, sensor started waiting for a lock held by logger."
+        self.assertEqual(problems("sensor waited for logger. Probable cause: logger.", [lock], names, "logger"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
