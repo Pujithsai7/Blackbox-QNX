@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Box: brake_controller froze at 26.2s</title><style>
+:root { color-scheme: light dark; --page: #f9f9f9; --surface: #fff; --ink: #191919; --soft: #666; --grid: #e7e7e7;
+  --axis: #c2c2c2; --wait: #257de0; --other: #c2c2c2; --bad: #dc3c3d; --ring: rgba(11,11,11,.1); }
+@media (prefers-color-scheme: dark) { :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --soft: #9c9c9c;
+  --grid: #303030; --axis: #474747; --wait: #338ced; --other: #5a5a5a; --ring: rgba(255,255,255,.1); } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px; background: var(--page); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1010px; margin: auto; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 4px; } h2 { font-size: 16px; margin: 0 0 10px; }
+.sub { color: var(--soft); margin: 0 0 20px; }
+section { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 18px; margin: 0 0 16px; }
+.scroll { overflow-x: auto; } svg { display: block; min-width: 760px; width: 100%; }
+text { fill: var(--ink); font-size: 13px; } .small { fill: var(--soft); font-size: 11.5px; }
+.controls { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 12px; } label { cursor: pointer; }
+.key { color: var(--soft); font-size: 13px; margin: 10px 0 0; } .swatch { display: inline-block; width: 18px;
+  height: 10px; border-radius: 3px; margin: 0 5px 0 12px; } .swatch:first-child { margin-left: 0; }
+ol { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); }
+td:first-child, th:first-child { text-align: right; width: 80px; font-variant-numeric: tabular-nums; }
+.ai { white-space: pre-wrap; margin: 0; } .flag { color: var(--soft); font-size: 13px; margin: 12px 0 0; }
+.cover, .head { visibility: hidden; }
+section:has(#replay:checked) :is(.cover, .head) { visibility: visible; }
+section:has(#replay:checked) :is(.cover, .head) { animation: sweep var(--run) linear both; }
+section:has(#pause:checked) :is(.cover, .head) { animation-play-state: paused; }
+@keyframes sweep { to { transform: translateX(var(--plot)); } }
+</style></head><body><main>
+<h1>brake_controller froze at 26.2s</h1><p class="sub">Black Box recording<br>Data: <b>recorded live from a QNX system</b></p>
+<section><h2>Chain of events</h2><ol><li>logger memory grew from 16 MB to 65 MB.</li><li>At 20.7s, sensor started waiting on logger and got no reply.</li><li>At 20.7s, brake_controller started waiting on sensor and got no reply.</li><li>At 26.2s, brake_controller was declared frozen.</li><li>The chain starts at logger: it stopped answering while it was waiting on no other process (thread states: NANOSLEEP).</li></ol></section>
+
+<section style="--run:12s;--plot:680px"><h2>Who was waiting on whom</h2>
+<div class="controls"><label><input type="radio" name="view" checked> Show everything</label>
+<label><input type="radio" name="view" id="replay"> Replay</label>
+<label><input type="checkbox" id="pause"> Pause</label></div>
+<div class="scroll"><svg viewBox="0 0 960 272" role="img" aria-label="Timeline of which process waited on which. The same events are in the table below."><text x="0" y="27">brake_controller</text><text class="small" x="0" y="42">waited on sensor</text><line x1="210" x2="890" y1="30" y2="30" stroke="var(--grid)"/><text x="0" y="73">sensor</text><text class="small" x="0" y="88">waited on logger</text><line x1="210" x2="890" y1="76" y2="76" stroke="var(--grid)"/><text x="0" y="119">logger</text><text class="small" x="0" y="134">start of the chain</text><line x1="210" x2="890" y1="122" y2="122" stroke="var(--grid)"/><rect x="449.7" y="114" width="3.0" height="16" rx="4" fill="var(--other)"><title>logger waited on devb-eide from 9.2s to 9.2s</title></rect><line x1="747.1" x2="747.1" y1="76" y2="122" stroke="var(--wait)" stroke-width="2"/><circle cx="747.1" cy="122" r="4" fill="var(--wait)" stroke="var(--surface)" stroke-width="2"/><rect x="747.1" y="68" width="142.9" height="16" rx="4" fill="var(--wait)"><title>sensor waited on logger from 20.7s to 26.2s</title></rect><line x1="747.1" x2="747.1" y1="30" y2="76" stroke="var(--wait)" stroke-width="2"/><circle cx="747.1" cy="76" r="4" fill="var(--wait)" stroke="var(--surface)" stroke-width="2"/><rect x="747.1" y="22" width="142.9" height="16" rx="4" fill="var(--wait)"><title>brake_controller waited on sensor from 20.7s to 26.2s</title></rect><text x="0" y="172">Memory in use</text><text class="small" x="0" y="224">logger</text><line x1="210" x2="890" y1="234" y2="234" stroke="var(--axis)"/><polyline points="449.7,224.1 488.7,224.1 511.3,224.1 532.1,224.1 553.1,224.1 573.9,224.1 595.5,224.1 617.3,224.1 638.6,224.1 659.9,224.1 681.2,224.1 702.7,224.1 726.1,224.1 747.1,220.4 767.9,217.3 787.4,213.6 807.4,209.3 826.9,205.7 851.8,202.0 870.8,198.3 890.0,194.0" fill="none" stroke="var(--wait)" stroke-width="2" stroke-linejoin="round"><title>logger: 16 MB to 65 MB</title></polyline><text class="small" x="898.0" y="198.0">65 MB</text><line x1="890.0" x2="890.0" y1="4" y2="246" stroke="var(--bad)" stroke-width="2"/><circle cx="890.0" cy="30" r="9" fill="var(--bad)" stroke="var(--surface)" stroke-width="2"/><text x="890.0" y="34" text-anchor="middle" style="fill:#fff;font-weight:700">&#215;</text><text x="904.0" y="34">frozen</text><rect class="cover" x="210" y="0" width="750" height="246" fill="var(--surface)"/><line class="head" x1="210" x2="210" y1="0" y2="246" stroke="var(--ink)"/><text class="small" x="210.0" y="264" text-anchor="middle">0s</text><text class="small" x="339.9" y="264" text-anchor="middle">5s</text><text class="small" x="469.7" y="264" text-anchor="middle">10s</text><text class="small" x="599.6" y="264" text-anchor="middle">15s</text><text class="small" x="729.5" y="264" text-anchor="middle">20s</text><text class="small" x="859.4" y="264" text-anchor="middle">25s</text><text class="small" x="0" y="264">25 quiet processes not shown</text></svg></div>
+<p class="key"><span class="swatch" style="background:var(--wait)"></span>waiting, part of the failure
+<span class="swatch" style="background:var(--other)"></span>other waiting
+<span class="swatch" style="background:var(--bad)"></span>moment of failure</p></section>
+<section><h2>All events</h2><table><tr><th>Time</th><th>Event</th></tr><tr><td>20.7s</td><td>sensor waits on logger (5.5s)</td></tr><tr><td>20.7s</td><td>brake_controller waits on sensor (5.5s)</td></tr><tr><td>22.2s</td><td>logger memory doubled to 33 MB</td></tr><tr><td>26.2s</td><td>brake_controller declared FROZEN</td></tr></table></section>
+</main></body></html>

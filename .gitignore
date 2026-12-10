@@ -1,0 +1,6 @@
+__pycache__/
+reports/
+*.jsonl
+!examples/*.jsonl
+*.jsonl.tmp
+.vm/

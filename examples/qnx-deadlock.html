@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Box: brake_controller froze at 25.1s</title><style>
+:root { color-scheme: light dark; --page: #f9f9f9; --surface: #fff; --ink: #191919; --soft: #666; --grid: #e7e7e7;
+  --axis: #c2c2c2; --wait: #257de0; --other: #c2c2c2; --bad: #dc3c3d; --ring: rgba(11,11,11,.1); }
+@media (prefers-color-scheme: dark) { :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --soft: #9c9c9c;
+  --grid: #303030; --axis: #474747; --wait: #338ced; --other: #5a5a5a; --ring: rgba(255,255,255,.1); } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px; background: var(--page); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1010px; margin: auto; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 4px; } h2 { font-size: 16px; margin: 0 0 10px; }
+.sub { color: var(--soft); margin: 0 0 20px; }
+section { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 18px; margin: 0 0 16px; }
+.scroll { overflow-x: auto; } svg { display: block; min-width: 760px; width: 100%; }
+text { fill: var(--ink); font-size: 13px; } .small { fill: var(--soft); font-size: 11.5px; }
+.controls { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 12px; } label { cursor: pointer; }
+.key { color: var(--soft); font-size: 13px; margin: 10px 0 0; } .swatch { display: inline-block; width: 18px;
+  height: 10px; border-radius: 3px; margin: 0 5px 0 12px; } .swatch:first-child { margin-left: 0; }
+ol { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); }
+td:first-child, th:first-child { text-align: right; width: 80px; font-variant-numeric: tabular-nums; }
+.ai { white-space: pre-wrap; margin: 0; } .flag { color: var(--soft); font-size: 13px; margin: 12px 0 0; }
+.cover, .head { visibility: hidden; }
+section:has(#replay:checked) :is(.cover, .head) { visibility: visible; }
+section:has(#replay:checked) :is(.cover, .head) { animation: sweep var(--run) linear both; }
+section:has(#pause:checked) :is(.cover, .head) { animation-play-state: paused; }
+@keyframes sweep { to { transform: translateX(var(--plot)); } }
+</style></head><body><main>
+<h1>brake_controller froze at 25.1s</h1><p class="sub">Black Box recording<br>Data: <b>recorded live from a QNX system</b></p>
+<section><h2>Chain of events</h2><ol><li>At 19.4s, logger started waiting on sensor and got no reply.</li><li>At 19.4s, brake_controller started waiting on sensor and got no reply.</li><li>At 19.4s, sensor started waiting on logger and got no reply.</li><li>At 25.1s, brake_controller was declared frozen.</li><li>The processes were waiting on each other in a circle (deadlock).</li></ol></section>
+
+<section style="--run:12s;--plot:680px"><h2>Who was waiting on whom</h2>
+<div class="controls"><label><input type="radio" name="view" checked> Show everything</label>
+<label><input type="radio" name="view" id="replay"> Replay</label>
+<label><input type="checkbox" id="pause"> Pause</label></div>
+<div class="scroll"><svg viewBox="0 0 960 174" role="img" aria-label="Timeline of which process waited on which. The same events are in the table below."><text x="0" y="27">brake_controller</text><text class="small" x="0" y="42">waited on sensor</text><line x1="210" x2="890" y1="30" y2="30" stroke="var(--grid)"/><text x="0" y="73">logger</text><text class="small" x="0" y="88">waited on sensor</text><line x1="210" x2="890" y1="76" y2="76" stroke="var(--grid)"/><text x="0" y="119">sensor</text><text class="small" x="0" y="134">waited on logger</text><line x1="210" x2="890" y1="122" y2="122" stroke="var(--grid)"/><rect x="426.0" y="22" width="3.0" height="16" rx="4" fill="var(--other)"><title>brake_controller waited on devb-eide from 8.0s to 8.0s</title></rect><line x1="736.6" x2="736.6" y1="76" y2="122" stroke="var(--wait)" stroke-width="2"/><circle cx="736.6" cy="122" r="4" fill="var(--wait)" stroke="var(--surface)" stroke-width="2"/><rect x="736.6" y="68" width="153.4" height="16" rx="4" fill="var(--wait)"><title>logger waited on sensor from 19.4s to 25.1s</title></rect><line x1="736.6" x2="736.6" y1="122" y2="76" stroke="var(--wait)" stroke-width="2"/><circle cx="736.6" cy="76" r="4" fill="var(--wait)" stroke="var(--surface)" stroke-width="2"/><rect x="736.6" y="114" width="153.4" height="16" rx="4" fill="var(--wait)"><title>sensor waited on logger from 19.4s to 25.1s</title></rect><line x1="736.6" x2="736.6" y1="30" y2="122" stroke="var(--wait)" stroke-width="2"/><circle cx="736.6" cy="122" r="4" fill="var(--wait)" stroke="var(--surface)" stroke-width="2"/><rect x="736.6" y="22" width="153.4" height="16" rx="4" fill="var(--wait)"><title>brake_controller waited on sensor from 19.4s to 25.1s</title></rect><line x1="890.0" x2="890.0" y1="4" y2="148" stroke="var(--bad)" stroke-width="2"/><circle cx="890.0" cy="30" r="9" fill="var(--bad)" stroke="var(--surface)" stroke-width="2"/><text x="890.0" y="34" text-anchor="middle" style="fill:#fff;font-weight:700">&#215;</text><text x="904.0" y="34">frozen</text><rect class="cover" x="210" y="0" width="750" height="148" fill="var(--surface)"/><line class="head" x1="210" x2="210" y1="0" y2="148" stroke="var(--ink)"/><text class="small" x="210.0" y="166" text-anchor="middle">0s</text><text class="small" x="345.5" y="166" text-anchor="middle">5s</text><text class="small" x="481.0" y="166" text-anchor="middle">10s</text><text class="small" x="616.5" y="166" text-anchor="middle">15s</text><text class="small" x="752.0" y="166" text-anchor="middle">20s</text><text class="small" x="887.6" y="166" text-anchor="middle">25s</text><text class="small" x="0" y="166">24 quiet processes not shown</text></svg></div>
+<p class="key"><span class="swatch" style="background:var(--wait)"></span>waiting, part of the failure
+<span class="swatch" style="background:var(--other)"></span>other waiting
+<span class="swatch" style="background:var(--bad)"></span>moment of failure</p></section>
+<section><h2>All events</h2><table><tr><th>Time</th><th>Event</th></tr><tr><td>19.4s</td><td>logger waits on sensor (5.7s)</td></tr><tr><td>19.4s</td><td>sensor waits on logger (5.7s)</td></tr><tr><td>19.4s</td><td>brake_controller waits on sensor (5.7s)</td></tr><tr><td>25.1s</td><td>brake_controller declared FROZEN</td></tr></table></section>
+</main></body></html>
